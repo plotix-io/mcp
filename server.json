@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.plotix/mcp",
+  "title": "Plotix",
+  "description": "Architecture diagrams for coding agents: draw, update and review system designs from your repo.",
+  "version": "1.0.2",
+  "websiteUrl": "https://plotix.io/?ref=mcp",
+  "repository": {
+    "url": "https://github.com/plotix-io/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://plotix.io/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    },
+    {
+      "src": "https://plotix.io/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://plotix.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Plotix agent key, sent as 'Bearer <key>' (make one in Settings)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
