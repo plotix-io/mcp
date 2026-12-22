@@ -13,9 +13,8 @@ against the repo later.
 ## Before you start
 
 - Check that the Plotix tools are available (`list_designs`, `read_design`, `apply_ops`). If they
-  are not, stop and tell the person to connect the server: make an agent key in Plotix under
-  Settings → Connections → Coding agent, then add `https://plotix.io/mcp` with the header
-  `Authorization: Bearer <key>` to this agent's MCP settings.
+  are not, stop and tell the person to connect the server: add `https://plotix.io/mcp` to this
+  agent's MCP settings, then sign in to Plotix in the browser when it asks.
 - A tool that fails with a read-only key error means the key cannot change designs. Tell the
   person; do not retry.
 

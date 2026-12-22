@@ -8,7 +8,7 @@ server itself is run by Plotix and is not in this repo.
 - **Setup fixes.** A client changed its config format, or a setup line in the README no longer
   works. Say which client and version you tested with.
 - **Setup for another client.** Add it to the README in the same shape as the others: one
-  command or one config block, with `<your-key>` where the key goes.
+  command or one config block that signs in through the browser.
 - **Skill improvements.** Changes to `skills/plotix-architecture-diagram/SKILL.md` that make an
   agent draw better diagrams or waste fewer calls. Describe the repo you tried it on and what
   changed in the result.

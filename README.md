@@ -10,30 +10,25 @@ agent how to keep a repo's architecture diagram up to date. The server itself ru
 `https://plotix.io/mcp`; there is nothing to install or host.
 
 - **Endpoint:** `https://plotix.io/mcp` (streamable HTTP)
-- **Auth:** an agent key, sent as `Authorization: Bearer <key>`
+- **Auth:** sign in through the browser (OAuth), or an agent key sent as
+  `Authorization: Bearer <key>`
 - **Tools:** 34, from `list_designs` and `read_design` to `add_entity`, `apply_ops` and
   `report_files`. The full list with arguments is in
   [plotix.io/llms-full.txt](https://plotix.io/llms-full.txt).
 
-## Get an agent key
-
-1. Sign in at [plotix.io](https://plotix.io/?ref=github).
-2. Open **Settings → Connections → Coding agent** and press **New key**.
-3. Copy the key. It starts with `plxd_` and is shown once, together with the setup line for your
-   agent.
-
-A key can be read only (the agent sees only the tools that change nothing) and can expire. Keys
-are stored hashed, so a lost key is regenerated, not recovered.
-
 ## Install
 
-Replace `<your-key>` with your agent key.
+Add the server, then sign in to Plotix in the browser when your client asks. There is no key to
+copy. Signing in makes an agent key for that client, listed in **Settings → Connections**, where
+you can revoke it.
 
 ### Claude Code
 
 ```sh
-claude mcp add --transport http plotix https://plotix.io/mcp --header "Authorization: Bearer <your-key>"
+claude mcp add --transport http plotix https://plotix.io/mcp
 ```
+
+Then run `/mcp` in Claude Code and pick **plotix** to sign in.
 
 ### Cursor
 
@@ -42,54 +37,48 @@ Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 ```json
 {
   "mcpServers": {
-    "plotix": {
-      "url": "https://plotix.io/mcp",
-      "headers": { "Authorization": "Bearer <your-key>" }
-    }
+    "plotix": { "url": "https://plotix.io/mcp" }
   }
 }
 ```
 
+This repo is also a Cursor plugin: the same server plus the skill below.
+
 ### Codex
 
-Add to `~/.codex/config.toml` (the CLI, the IDE extension and the app share it):
+Add to `~/.codex/config.toml` (the CLI, the IDE extension and the app share it), then run
+`codex mcp login plotix`:
 
 ```toml
 [mcp_servers.plotix]
 url = "https://plotix.io/mcp"
-http_headers = { Authorization = "Bearer <your-key>" }
 ```
 
 ### VS Code
 
 ```sh
-code --add-mcp '{"name":"plotix","type":"http","url":"https://plotix.io/mcp","headers":{"Authorization":"Bearer <your-key>"}}'
-```
-
-Or, to be asked for the key instead of keeping it in a file, add to `.vscode/mcp.json`:
-
-```json
-{
-  "inputs": [
-    { "type": "promptString", "id": "plotix-key", "description": "Plotix agent key", "password": true }
-  ],
-  "servers": {
-    "plotix": {
-      "type": "http",
-      "url": "https://plotix.io/mcp",
-      "headers": { "Authorization": "Bearer ${input:plotix-key}" }
-    }
-  }
-}
+code --add-mcp '{"name":"plotix","type":"http","url":"https://plotix.io/mcp"}'
 ```
 
 ### Any other MCP client
 
 ```text
 URL:       https://plotix.io/mcp
-Header:    Authorization: Bearer <your-key>
 Transport: streamable HTTP
 ```
+
+### With a key instead
+
+For CI, or a client that can't open a browser, make a key in **Settings → Connections → Coding
+agent → New key** and send it as a header:
+
+```text
+Authorization: Bearer <your-key>
+```
+
+A key starts with `plxd_` and is shown once. It can be read only (the agent sees only the tools
+that change nothing) and can expire. Keys are stored hashed, so a lost key is regenerated, not
+recovered.
 
 Then ask your agent: *"Read this repo and draw its architecture in Plotix."* It answers with a
 link to the design, which you can open and watch as it is drawn.

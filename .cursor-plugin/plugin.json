@@ -1,0 +1,11 @@
+{
+  "name": "plotix",
+  "version": "1.0.0",
+  "description": "Ask your agent for an architecture diagram and get a real one you can edit, review and share.",
+  "author": { "name": "Plotix", "email": "hello@plotix.io" },
+  "homepage": "https://plotix.io",
+  "repository": "https://github.com/plotix-io/mcp",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": ["architecture", "diagram", "system-design", "c4", "mermaid", "mcp"]
+}
